@@ -58,7 +58,9 @@ export function TaskDetailsPage() {
       <h1 className="text-3xl font-bold text-slate-950" data-testid="task-name">
         {task.task_name}
       </h1>
-      <p data-status={task.is_complete ? "complete" : "open"} data-testid="task-status" />
+      <p data-status={task.is_complete ? "complete" : "open"} data-testid="task-status">
+        {task.is_complete ? "Complete" : "Open"}
+      </p>
       <Link className="text-blue-700 underline" data-testid="task-list-link" to="/tasks">
         Return to tasks
       </Link>
