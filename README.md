@@ -4,17 +4,19 @@ A lightweight architecture-guidance repository for React applications. Use it as
 to help keep features consistent, maintainable, and easier to build with generative AI.
 
 This repository provides architecture guidance, not a starter kit, component library, or executable
-package. The planned root-level `frontend-architecture.md` will define the binding standards for
-organizing React features into vertical slices. It is not included yet; the AI examples below assume
-that file is available in the checked-out submodule.
+package. The root-level [frontend-architecture.md](./frontend-architecture.md) defines the binding
+standards for organizing React features into vertical slices.
 
 A vertical slice groups the code that supports one user-facing feature, rather than organizing the
 whole app only by technical layer.
 
+The optional runnable example in `examples/vertical-slice-app/` demonstrates the standard. It is
+reference code, not a production starter kit.
+
 ## Add the submodule
 
-Git is the only tooling prerequisite. The command uses SSH, so GitHub SSH authentication must
-already be configured.
+Git is the only prerequisite for adding and updating the submodule. The command uses SSH, so
+GitHub SSH authentication must already be configured.
 
 From the root of your React project, add the submodule:
 
@@ -22,9 +24,9 @@ From the root of your React project, add the submodule:
 git submodule add git@github.com:Mathewlenning/react-vertical-slice.git react-vertical-slice
 ```
 
-Once the planned architecture document is added to this repository, it will be available at
-`react-vertical-slice/frontend-architecture.md`. Commit the submodule configuration and pinned
-revision to your project:
+After adding the submodule, the architecture document is available at
+`react-vertical-slice/frontend-architecture.md`. If it is missing, update the submodule to a revision
+that includes it. Commit the submodule configuration and pinned revision to your project:
 
 ```sh
 git add .gitmodules react-vertical-slice
@@ -60,6 +62,27 @@ git commit -m "Update React architecture submodule"
 Review the change before committing. The host project's commit records the new submodule revision,
 so other contributors receive that same version when they update the host project.
 
+## Run the example
+
+The example is optional and is not required to consume the architecture guidance. Running it
+requires Node.js and npm; these are not prerequisites for using the submodule.
+
+From the repository root, install the example's dependencies and start its development server:
+
+```sh
+cd examples/vertical-slice-app
+npm ci
+npm run dev
+```
+
+After stopping the development server, run the example's tests and production build from the same
+directory:
+
+```sh
+npm test
+npm run build
+```
+
 ## Use with AI coding assistants
 
 The architecture conventions are intended to apply to all frontend work in the host React app.
@@ -67,9 +90,9 @@ Treat them as binding: do not depart from them without explicit user approval. I
 is missing or conflicts with another requirement, ask for clarification instead of silently
 inventing a convention.
 
-The architecture document is forthcoming. Add one of the following alternatives to your host
-project once `react-vertical-slice/frontend-architecture.md` is available. Use the instruction-file
-convention supported by your AI tool; you do not need both.
+Add one of the following alternatives to your host project. Use the instruction-file convention
+supported by your AI tool; you do not need both. Ensure the host project pins a submodule revision
+that includes `react-vertical-slice/frontend-architecture.md`.
 
 ### GitHub Copilot
 
