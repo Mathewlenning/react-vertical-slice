@@ -9,7 +9,7 @@ TypeScript, Tailwind CSS, React Router, Vitest, and React Testing Library.
 ## Progress Tracking
 
 - Status: In progress
-- Progress: 20%
+- Progress: 80%
 
 ## Acceptance Criteria
 
