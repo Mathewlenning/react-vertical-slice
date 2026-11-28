@@ -8,8 +8,8 @@ TypeScript, Tailwind CSS, React Router, Vitest, and React Testing Library.
 
 ## Progress Tracking
 
-- Status: In progress
-- Progress: 80%
+- Status: Complete
+- Progress: 100%
 
 ## Acceptance Criteria
 
@@ -28,3 +28,11 @@ TypeScript, Tailwind CSS, React Router, Vitest, and React Testing Library.
 - Run the example's test script and production build; verify `npm run dev` starts the app.
 - Check that root-level dependencies and unrelated files remain unchanged.
 - Commit one file at a time before editing the next file.
+
+## Completion
+
+- Added the isolated runnable Tasks example with slice routes, an async model boundary, and
+  content-independent UI tests.
+- `npm ci` succeeded; all 6 tests passed and the production build passed.
+- Manually verified task creation, detail navigation, status update, and deletion in the browser.
+- Confirmed `app/router.tsx` explicitly composes `taskRoutes`; no standard adjustment was needed.
