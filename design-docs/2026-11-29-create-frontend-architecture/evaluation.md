@@ -82,7 +82,7 @@
 - The README points to the available architecture, keeps submodule instructions accurate, and
   distinguishes Git requirements from the example's Node.js/npm requirements.
 - The example is clearly identified as optional demonstration code, not a production starter kit.
-- Markdown checks passed. The required context-map entry will be added before Evaluation closes.
+- Markdown checks passed, and the context map now references the completed feature folder.
 
 ## Success Criteria
 
@@ -90,9 +90,9 @@
 - Passed: the example is runnable; its tests, type-check, build, and manual CRUD checks pass.
 - Passed: dependencies remain isolated from the repository root.
 - Passed: the user reviewed the example and reported no requested adjustments.
-- Pending: add the completed feature reference to `design-docs/context_map.md`.
+- Passed: `design-docs/context_map.md` links to the completed PRD and Research summary.
 
 ## Evaluation Conclusion
 
-All implementation checks passed. After adding the context-map entry, the feature is ready for a
-pull request. Do not merge without the user's explicit approval.
+All implementation checks passed, and the context-map entry is committed. The feature is ready for
+a pull request. Do not merge without the user's explicit approval.
