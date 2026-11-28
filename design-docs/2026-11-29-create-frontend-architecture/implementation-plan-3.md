@@ -8,8 +8,8 @@ TypeScript, Tailwind CSS, React Router, Vitest, and React Testing Library.
 
 ## Progress Tracking
 
-- Status: Not started
-- Progress: 0%
+- Status: In progress
+- Progress: 10%
 
 ## Acceptance Criteria
 
