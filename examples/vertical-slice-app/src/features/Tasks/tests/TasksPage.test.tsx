@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { TasksPage } from "../components/TasksPage";
 import { createTask, deleteTask, listTasks, updateTask } from "../data/model";
@@ -25,7 +26,11 @@ describe("TasksPage", () => {
   });
 
   it("renders the loaded resource structure", async () => {
-    render(<TasksPage />);
+    render(
+      <MemoryRouter>
+        <TasksPage />
+      </MemoryRouter>,
+    );
 
     await screen.findByTestId("task-row");
 
@@ -34,7 +39,11 @@ describe("TasksPage", () => {
 
   it("creates a task from the feature form", async () => {
     vi.mocked(listTasks).mockResolvedValueOnce([]);
-    render(<TasksPage />);
+    render(
+      <MemoryRouter>
+        <TasksPage />
+      </MemoryRouter>,
+    );
 
     const task_name_input = screen.getByTestId("task-name-input");
     fireEvent.change(task_name_input, { target: { value: "Review the release" } });
@@ -46,7 +55,11 @@ describe("TasksPage", () => {
   });
 
   it("updates the selected task through the model entry point", async () => {
-    render(<TasksPage />);
+    render(
+      <MemoryRouter>
+        <TasksPage />
+      </MemoryRouter>,
+    );
 
     const task_row = await screen.findByTestId("task-row");
     fireEvent.click(within(task_row).getByTestId("task-toggle"));
@@ -57,7 +70,11 @@ describe("TasksPage", () => {
   });
 
   it("deletes the selected task through the model entry point", async () => {
-    render(<TasksPage />);
+    render(
+      <MemoryRouter>
+        <TasksPage />
+      </MemoryRouter>,
+    );
 
     const task_row = await screen.findByTestId("task-row");
     fireEvent.click(within(task_row).getByTestId("task-delete"));
