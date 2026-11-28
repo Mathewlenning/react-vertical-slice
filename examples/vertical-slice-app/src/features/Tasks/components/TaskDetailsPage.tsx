@@ -14,27 +14,44 @@ export function TaskDetailsPage() {
   const [error_message, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
+    let is_active = true;
+    setIsLoading(true);
+    setTask(null);
+    setErrorMessage(null);
+
     async function loadTask() {
       if (!task_id) {
-        setErrorMessage("The task identifier is missing.");
-        setIsLoading(false);
+        if (is_active) {
+          setErrorMessage("The task identifier is missing.");
+          setIsLoading(false);
+        }
         return;
       }
 
       try {
         const found_task = await readTask(task_id);
+        if (!is_active) {
+          return;
+        }
         setTask(found_task);
         if (!found_task) {
           setErrorMessage("The task was not found.");
         }
       } catch (error) {
-        setErrorMessage(getErrorMessage(error));
+        if (is_active) {
+          setErrorMessage(getErrorMessage(error));
+        }
       } finally {
-        setIsLoading(false);
+        if (is_active) {
+          setIsLoading(false);
+        }
       }
     }
 
     void loadTask();
+    return () => {
+      is_active = false;
+    };
   }, [task_id]);
 
   if (is_loading) {
